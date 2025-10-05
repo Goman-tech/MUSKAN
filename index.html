@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muskan's Trading Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+      :root { scroll-behavior: smooth; }
+      body {
+        font-family: 'Inter', sans-serif;
+        background-color: #0d1117;
+        color: #c9d1d9;
+      }
+      .trading-card {
+        background-color: #161b22;
+        border: 1px solid #30363d;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5), 0 2px 4px -2px rgba(0, 0, 0, 0.5);
+        transition: transform 0.3s ease-in-out;
+      }
+      .trading-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 15px -3px rgba(46, 204, 113, 0.2), 0 4px 6px -2px rgba(46, 204, 113, 0.1);
+      }
+      input:focus, textarea:focus {
+        border-color: #2ecc71;
+        box-shadow: 0 0 0 3px rgba(46, 204, 113, 0.5);
+      }
+    </style>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'primary-green': '#2ecc71',
+              'secondary-blue': '#3498db',
+              'dark-bg': '#0d1117',
+              'card-bg': '#161b22',
+            },
+            fontFamily: { sans: ['Inter', 'sans-serif'] }
+          }
+        }
+      }
+    </script>
+  </head>
+  <body class="min-h-screen">
+    <header class="sticky top-0 z-50 bg-dark-bg/95 backdrop-blur-sm border-b border-gray-700">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+        <a href="#home" class="text-2xl font-extrabold text-primary-green tracking-wider flex items-center gap-3">
+          <img src="profile.jpg" alt="Muskan Trader profile photo" class="h-10 w-10 rounded-full border border-gray-700 object-cover" />
+          <span>MUSKAN<span class="text-secondary-blue">.TRADE</span></span>
+        </a>
+        <nav class="hidden md:flex space-x-8 text-sm font-medium">
+          <a href="#home" class="hover:text-primary-green transition duration-200">Home</a>
+          <a href="#performance" class="hover:text-primary-green transition duration-200">Performance</a>
+          <a href="#strategy" class="hover:text-primary-green transition duration-200">Strategy</a>
+          <a href="#contact" class="hover:text-primary-green transition duration-200">Contact</a>
+        </nav>
+        <button id="mobile-menu-button" class="md:hidden p-2 rounded-lg hover:bg-card-bg transition duration-200" aria-label="Open menu">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="6" x2="20" y2="6"></line><line x1="4" y1="18" x2="20" y2="18"></line></svg>
+        </button>
+      </div>
+      <div id="mobile-menu" class="hidden md:hidden absolute w-full bg-card-bg border-t border-gray-700 py-4">
+        <nav class="flex flex-col space-y-2 px-4 text-base font-medium">
+          <a href="#home" class="block py-2 hover:text-primary-green transition duration-200">Home</a>
+          <a href="#performance" class="block py-2 hover:text-primary-green transition duration-200">Performance</a>
+          <a href="#strategy" class="block py-2 hover:text-primary-green transition duration-200">Strategy</a>
+          <a href="#contact" class="block py-2 hover:text-primary-green transition duration-200">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <section id="home" class="py-20 lg:py-32 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row items-center justify-between gap-12">
+          <div class="lg:w-1/2">
+            <div class="flex items-center gap-3 mb-4">
+              <img src="profile.jpg" alt="Muskan Trader profile photo" class="h-16 w-16 rounded-full border border-gray-700 object-cover" />
+              <span class="text-primary-green text-sm font-semibold uppercase tracking-widest">Quantitative & Disciplined Trading</span>
+            </div>
+            <h1 class="text-5xl sm:text-6xl font-extrabold text-white leading-tight mb-6">Muskan, <span class="text-secondary-blue">Mastering</span> Market <span class="text-primary-green">Efficiency</span></h1>
+            <p class="text-lg text-gray-400 mb-8 max-w-lg">Specializing in high-probability setups across Forex and Equities. My focus is on robust risk management, systematic execution, and consistent capital appreciation.</p>
+            <a href="#performance" class="inline-flex items-center px-8 py-3 bg-primary-green text-dark-bg font-bold rounded-xl shadow-lg hover:bg-green-500 transition duration-300 transform hover:scale-[1.02]">View Live Performance 
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 ml-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </a>
+          </div>
+          <div class="lg:w-1/2 flex justify-center">
+            <div class="w-full max-w-md h-64 sm:h-80 trading-card rounded-2xl p-6 flex flex-col justify-center items-center text-center">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-20 h-20 text-secondary-blue mb-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10M18 20V4M6 20v-4"></path><path d="M12 10l-6 6l-3-3l3-3l-3-3l-3 3"></path><path d="M18 4l-3 3l-3-3l3-3"></path><path d="M15 12l3 3l3-3l-3-3l-3 3"></path></svg>
+              <p class="text-xl font-semibold text-white">Market Analysis & Strategy</p>
+              <p class="text-sm text-gray-500 mt-1">Consistency through detailed technical review.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="performance" class="py-16 lg:py-24 bg-card-bg border-t border-b border-gray-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center mb-12">
+            <h2 class="text-4xl font-bold text-white mb-3">Key Performance Snapshot</h2>
+            <p class="text-lg text-gray-400">Data as of October 2025 (Simulated/Demo Data)</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="trading-card p-6 rounded-xl">
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-semibold text-primary-green">Total ROI</h3>
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-primary-green" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+              </div>
+              <p class="text-4xl font-bold text-white">+45.7%</p>
+              <p class="text-sm text-gray-500 mt-1">Since Inception (YTD)</p>
+            </div>
+            <div class="trading-card p-6 rounded-xl">
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-semibold text-secondary-blue">Win Rate</h3>
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-secondary-blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 0 20a10 10 0 0 0 0-20z"></path><path d="M12 17l4-4l-4-4l-4 4l4 4z"></path></svg>
+              </div>
+              <p class="text-4xl font-bold text-white">72.4%</p>
+              <p class="text-sm text-gray-500 mt-1">Of all closed trades</p>
+            </div>
+            <div class="trading-card p-6 rounded-xl">
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-semibold text-red-500">Max Drawdown</h3>
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-red-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10M18 20V4M6 20v-4"></path></svg>
+              </div>
+              <p class="text-4xl font-bold text-white">-8.5%</p>
+              <p class="text-sm text-gray-500 mt-1">Lifetime peak-to-trough</p>
+            </div>
+            <div class="trading-card p-6 rounded-xl">
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-semibold text-amber-500">Avg R:R Ratio</h3>
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-amber-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 8l4 4l-4 4l-4-4l4-4z"></path></svg>
+              </div>
+              <p class="text-4xl font-bold text-white">1:2.8</p>
+              <p class="text-sm text-gray-500 mt-1">Risk vs. Reward</p>
+            </div>
+          </div>
+          <div class="mt-12 text-center">
+            <button onclick="document.getElementById('performance-modal').classList.remove('hidden')" class="px-6 py-3 border border-primary-green text-primary-green font-semibold rounded-lg hover:bg-primary-green/20 transition duration-300">Detailed Trade Log (Simulated)</button>
+          </div>
+        </div>
+      </section>
+      <section id="strategy" class="py-16 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+          <span class="text-secondary-blue text-sm font-semibold uppercase tracking-widest mb-3 block">Methodology & Edge</span>
+          <h2 class="text-4xl font-bold text-white">My Trading Philosophy</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div class="trading-card p-6 rounded-xl text-center">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-12 h-12 text-red-500 mx-auto mb-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+            <h3 class="text-xl font-semibold text-white mb-2">Ironclad Risk Control</h3>
+            <p class="text-gray-400 text-sm">Strict 1% maximum risk per trade, ensuring capital preservation is the highest priority. Volatility-adjusted position sizing.</p>
+          </div>
+          <div class="trading-card p-6 rounded-xl text-center">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-12 h-12 text-primary-green mx-auto mb-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12h-6M9 12H3"></path><path d="M15 12a3 3 0 1 0 0-6M15 12a3 3 0 1 0 0 6M9 12a3 3 0 1 0 0-6M9 12a3 3 0 1 0 0 6"></path></svg>
+            <h3 class="text-xl font-semibold text-white mb-2">Hybrid Analysis</h3>
+            <p class="text-gray-400 text-sm">Combining pure technical structure (Price Action, VWAP, Order Flow) with macroeconomic catalysts for high-conviction entries.</p>
+          </div>
+          <div class="trading-card p-6 rounded-xl text-center">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-12 h-12 text-secondary-blue mx-auto mb-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="15" rx="2" ry="2"></rect><polyline points="17 2 12 7 7 2"></polyline></svg>
+            <h3 class="text-xl font-semibold text-white mb-2">Systematic Execution</h3>
+            <p class="text-gray-400 text-sm">Utilizing automated entry/exit tools to eliminate emotional decision-making and ensure pristine execution.</p>
+          </div>
+        </div>
+      </section>
+      <section id="contact" class="py-16 lg:py-24 bg-card-bg border-t border-gray-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="max-w-xl mx-auto">
+            <div class="text-center mb-12">
+              <span class="text-primary-green text-sm font-semibold uppercase tracking-widest mb-3 block">Get In Touch</span>
+              <h2 class="text-4xl font-bold text-white">Discuss Collaboration or Strategy</h2>
+              <p class="text-gray-400 mt-4">Whether you're interested in portfolio management or proprietary strategy licensing, I'd love to hear from you.</p>
+            </div>
+            <form action="#" class="space-y-6">
+              <div>
+                <label for="name" class="block text-sm font-medium text-gray-300 mb-2">Name</label>
+                <input type="text" id="name" name="name" class="w-full p-3 rounded-lg border border-gray-600 bg-dark-bg text-white focus:ring-primary-green focus:border-primary-green outline-none" placeholder="Your Name" required>
+              </div>
+              <div>
+                <label for="email" class="block text-sm font-medium text-gray-300 mb-2">Email</label>
+                <input type="email" id="email" name="email" class="w-full p-3 rounded-lg border border-gray-600 bg-dark-bg text-white focus:ring-primary-green focus:border-primary-green outline-none" placeholder="your.email@example.com" required>
+              </div>
+              <div>
+                <label for="message" class="block text-sm font-medium text-gray-300 mb-2">Message</label>
+                <textarea id="message" name="message" rows="4" class="w-full p-3 rounded-lg border border-gray-600 bg-dark-bg text-white focus:ring-primary-green focus:border-primary-green outline-none" placeholder="How can I help you?"></textarea>
+              </div>
+              <div>
+                <button type="submit" class="w-full py-3 bg-primary-green text-dark-bg font-bold rounded-xl shadow-lg hover:bg-green-500 transition duration-300 transform hover:scale-[1.01]">Send Message</button>
+              </div>
+              <p class="text-center text-xs text-gray-500 pt-2">Note: This is a static demo form. Functionality is simulated.</p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="bg-dark-bg border-t border-gray-700 py-8">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-sm text-gray-500">
+        <p>&copy; 2025 Muskan's Trading Portfolio. All Rights Reserved. | <span class="text-primary-green">Trading involves risk.</span></p>
+        <p class="mt-2 flex justify-center space-x-4">
+          <a href="#home" class="hover:text-primary-green transition">Home</a>
+          <a href="#performance" class="hover:text-primary-green transition">Performance</a>
+          <a href="#strategy" class="hover:text-primary-green transition">Strategy</a>
+        </p>
+      </div>
+    </footer>
+    <div id="performance-modal" class="hidden fixed inset-0 bg-dark-bg/80 backdrop-blur-sm z-50 overflow-y-auto" role="dialog" aria-modal="true">
+      <div class="flex items-center justify-center min-h-screen p-4">
+        <div class="trading-card w-full max-w-2xl rounded-2xl p-6 relative">
+          <button onclick="document.getElementById('performance-modal').classList.add('hidden')" class="absolute top-4 right-4 text-gray-400 hover:text-white transition" aria-label="Close">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+          <h3 class="text-3xl font-bold text-primary-green mb-6">Detailed Simulated Trade Log</h3>
+          <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-gray-700">
+              <thead class="bg-card-bg">
+                <tr>
+                  <th class="px-4 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Asset</th>
+                  <th class="px-4 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Date</th>
+                  <th class="px-4 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">P&L (%)</th>
+                  <th class="px-4 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">R:R</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-gray-800">
+                <tr class="hover:bg-dark-bg">
+                  <td class="px-4 py-4 whitespace-nowrap">EUR/USD</td>
+                  <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-400">2025-09-29</td>
+                  <td class="px-4 py-4 whitespace-nowrap text-primary-green font-medium">+3.5%</td>
+                  <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-400">1:3.5</td>
+                </tr>
+                <tr class="hover:bg-dark-bg">
+                  <td class="px-4 py-4 whitespace-nowrap">TSLA</td>
+                  <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-400">2025-09-25</td>
+                  <td class="px-4 py-4 whitespace-nowrap text-red-500 font-medium">-1.0%</td>
+                  <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-400">1:1.0</td>
+                </tr>
+                <tr class="hover:bg-dark-bg">
+                  <td class="px-4 py-4 whitespace-nowrap">GBP/JPY</td>
+                  <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-400">2025-09-20</td>
+                  <td class="px-4 py-4 whitespace-nowrap text-primary-green font-medium">+5.0%</td>
+                  <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-400">1:5.0</td>
+                </tr>
+                <tr class="hover:bg-dark-bg">
+                  <td class="px-4 py-4 whitespace-nowrap">S&P 500 ETF</td>
+                  <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-400">2025-09-15</td>
+                  <td class="px-4 py-4 whitespace-nowrap text-primary-green font-medium">+2.1%</td>
+                  <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-400">1:2.1</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="text-sm text-gray-500 mt-6 italic text-center">Note: This log uses mock data for demonstration purposes only.</p>
+        </div>
+      </div>
+    </div>
+    <script>
+      const menuButton = document.getElementById('mobile-menu-button');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const navLinks = mobileMenu.querySelectorAll('a');
+      function toggleMobileMenu() { mobileMenu.classList.toggle('hidden'); }
+      menuButton.addEventListener('click', toggleMobileMenu);
+      navLinks.forEach(link => { link.addEventListener('click', () => { mobileMenu.classList.add('hidden'); }); });
+      lucide.createIcons();
+    </script>
+  </body>
+</html>
+
+
